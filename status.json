@@ -1,0 +1,371 @@
+{
+ "generated_at": "2026-12-29T21:40:00+02:00",
+ "generated_from": "ذاكرة المشاريع (workstreams) + سجل الأيام حتى ٢٦ ديسمبر + شغل اليوم",
+ "note": "آخر سطر مسجّل لكل مشروع، مش بالضرورة آخر شغل فعلي. أي مشروع مالوش سطر جديد بيظهر «واقف» لحد ما يتحدّث.",
+ "agents": [
+  {
+   "name": "Instinct",
+   "role": "Main",
+   "project": "كل المشاريع",
+   "state": "بيدير الشغل"
+  },
+  {
+   "name": "مهمة لوحة الشغل",
+   "role": "Task",
+   "project": "لوحة الشغل",
+   "state": "شغالة دلوقتي"
+  },
+  {
+   "name": "مهمة ملعب الحتة",
+   "role": "Task",
+   "project": "ملعب الحتة",
+   "state": "خلصت — مستنية قراره"
+  }
+ ],
+ "projects": [
+  {
+   "id": "malab-elhetta",
+   "name": "ملعب الحتة",
+   "kind": "لعبة",
+   "status": "شغال",
+   "last_record": "2026-12-29",
+   "source": "شغل اليوم — مهمة ملعب الحتة (نسخة الشارع اتنشرت)"
+  },
+  {
+   "id": "lohat-elshoghl",
+   "name": "لوحة الشغل",
+   "kind": "موقع",
+   "status": "شغال",
+   "last_record": "2026-12-29",
+   "source": "شغل اليوم — البورد ده"
+  },
+  {
+   "id": "style-library",
+   "name": "مكتبة الستايلات",
+   "kind": "محتوى",
+   "status": "شغال",
+   "last_record": "2026-12-29",
+   "source": "شغل اليوم — كارت mission-control"
+  },
+  {
+   "id": "content-publishing",
+   "name": "النشر الخارجي",
+   "kind": "محتوى",
+   "status": "شغال",
+   "last_record": "2026-12-26",
+   "source": "/memory/workstreams/active/content-publishing.md"
+  },
+  {
+   "id": "tool-registry",
+   "name": "تسجيل الأدوات",
+   "kind": "أداة",
+   "status": "شغال",
+   "last_record": "2026-12-26",
+   "source": "/memory/workstreams/active/tool-registry.md"
+  },
+  {
+   "id": "hikayat",
+   "name": "حكايات",
+   "kind": "موقع",
+   "status": "شغال",
+   "last_record": "2026-12-25",
+   "source": "/memory/workstreams/active/hikayat.md"
+  },
+  {
+   "id": "muse-ai-access",
+   "name": "Muse / Kit",
+   "kind": "أداة",
+   "status": "شغال",
+   "last_record": "2026-12-25",
+   "source": "/memory/workstreams/active/muse-ai-access.md"
+  },
+  {
+   "id": "phone-control-app",
+   "name": "تطبيق التحكم في التليفون",
+   "kind": "تطبيق",
+   "status": "شغال",
+   "last_record": "2026-12-25",
+   "source": "/memory/workstreams/active/phone-control-app.md"
+  },
+  {
+   "id": "sanad",
+   "name": "سند",
+   "kind": "موقع",
+   "status": "شغال",
+   "last_record": "2026-12-25",
+   "source": "/memory/workstreams/active/sanad.md"
+  },
+  {
+   "id": "browser-games",
+   "name": "ألعاب المتصفح",
+   "kind": "لعبة",
+   "status": "شغال",
+   "last_record": "2026-12-24",
+   "source": "/memory/workstreams/active/browser-games.md"
+  },
+  {
+   "id": "gamal-tools",
+   "name": "أدوات جمال",
+   "kind": "أداة",
+   "status": "شغال",
+   "last_record": "2026-12-24",
+   "source": "/memory/workstreams/active/gamal-tools.md"
+  },
+  {
+   "id": "side-income",
+   "name": "دخل جانبي",
+   "kind": "دراسة",
+   "status": "شغال",
+   "last_record": "2026-12-24",
+   "source": "/memory/workstreams/active/side-income.md"
+  },
+  {
+   "id": "mihbara-magazine",
+   "name": "مِحبرة",
+   "kind": "محتوى",
+   "status": "مراجعة",
+   "last_record": "2026-12-26",
+   "source": "/memory/workstreams/active/mihbara-magazine.md"
+  },
+  {
+   "id": "noor-platform",
+   "name": "منصة نور",
+   "kind": "موقع",
+   "status": "مراجعة",
+   "last_record": "2026-12-24",
+   "source": "/memory/workstreams/active/noor-platform.md"
+  },
+  {
+   "id": "research-and-recognition",
+   "name": "الأبحاث والجوائز",
+   "kind": "دراسة",
+   "status": "مراجعة",
+   "last_record": "2026-12-24",
+   "source": "/memory/workstreams/active/research-and-recognition.md"
+  },
+  {
+   "id": "video-series",
+   "name": "سلسلة الفيديوهات",
+   "kind": "فيديو",
+   "status": "مراجعة",
+   "last_record": "2026-12-20",
+   "source": "/memory/workstreams/active/video-series.md"
+  },
+  {
+   "id": "layana",
+   "name": "LAYANA",
+   "kind": "موسيقى",
+   "status": "مراجعة",
+   "last_record": "2026-12-18",
+   "source": "/memory/workstreams/active/layana.md"
+  },
+  {
+   "id": "github-tools",
+   "name": "أدوات عربية على GitHub",
+   "kind": "أداة",
+   "status": "مراجعة",
+   "last_record": "2026-12-14",
+   "source": "/memory/workstreams/active/github-tools.md"
+  },
+  {
+   "id": "sada-player",
+   "name": "صدى",
+   "kind": "تطبيق",
+   "status": "مراجعة",
+   "last_record": "2026-12-13",
+   "source": "/memory/workstreams/active/sada-player.md"
+  },
+  {
+   "id": "awraq-store",
+   "name": "الأوراق",
+   "kind": "موقع",
+   "status": "مراجعة",
+   "last_record": "2026-12-09",
+   "source": "/memory/workstreams/active/awraq-store.md"
+  },
+  {
+   "id": "noor-packs",
+   "name": "مذكرات نور",
+   "kind": "محتوى",
+   "status": "واقف",
+   "last_record": "2026-12-23",
+   "source": "/memory/workstreams/active/noor-packs.md"
+  },
+  {
+   "id": "becky-companion-app",
+   "name": "بيكي",
+   "kind": "تطبيق",
+   "status": "واقف",
+   "last_record": "2026-12-21",
+   "source": "/memory/workstreams/active/becky-companion-app.md"
+  },
+  {
+   "id": "mu3rib-app",
+   "name": "مُعْرِب",
+   "kind": "تطبيق",
+   "status": "واقف",
+   "last_record": "2026-12-21",
+   "source": "/memory/workstreams/active/mu3rib-app.md"
+  },
+  {
+   "id": "dukkan-game-store",
+   "name": "دُكّان",
+   "kind": "موقع",
+   "status": "واقف",
+   "last_record": "2026-12-20",
+   "source": "/memory/workstreams/active/dukkan-game-store.md"
+  },
+  {
+   "id": "kod-wa-aman",
+   "name": "كود وأمان",
+   "kind": "موقع",
+   "status": "واقف",
+   "last_record": "2026-12-20",
+   "source": "/memory/workstreams/active/kod-wa-aman.md"
+  },
+  {
+   "id": "bayan-cartoon",
+   "name": "بيان",
+   "kind": "فيديو",
+   "status": "واقف",
+   "last_record": "2026-12-19",
+   "source": "/memory/workstreams/active/bayan-cartoon.md"
+  },
+  {
+   "id": "24-khana-novel",
+   "name": "٢٤ خانة",
+   "kind": "رواية",
+   "status": "واقف",
+   "last_record": "2026-12-18",
+   "source": "/memory/workstreams/active/24-khana-novel.md"
+  },
+  {
+   "id": "free-finds-page",
+   "name": "صفحة الفرص المجانية",
+   "kind": "موقع",
+   "status": "واقف",
+   "last_record": "2026-12-18",
+   "source": "/memory/workstreams/active/free-finds-page.md"
+  },
+  {
+   "id": "kashf-al-izala-novel",
+   "name": "كشف الإزالة",
+   "kind": "رواية",
+   "status": "واقف",
+   "last_record": "2026-12-18",
+   "source": "/memory/workstreams/active/kashf-al-izala-novel.md"
+  },
+  {
+   "id": "ilmara-game",
+   "name": "إيلمارا",
+   "kind": "لعبة",
+   "status": "واقف",
+   "last_record": "2026-12-17",
+   "source": "/memory/workstreams/active/ilmara-game.md"
+  },
+  {
+   "id": "science-3d",
+   "name": "علوم 3D",
+   "kind": "موقع",
+   "status": "واقف",
+   "last_record": "2026-12-17",
+   "source": "/memory/workstreams/active/science-3d.md"
+  },
+  {
+   "id": "livebook",
+   "name": "لايف بوك",
+   "kind": "موقع",
+   "status": "واقف",
+   "last_record": "2026-12-16",
+   "source": "/memory/workstreams/active/livebook.md"
+  },
+  {
+   "id": "muwathaq",
+   "name": "موثّق",
+   "kind": "موقع",
+   "status": "واقف",
+   "last_record": "2026-12-16",
+   "source": "/memory/workstreams/active/muwathaq.md"
+  },
+  {
+   "id": "barambal-book",
+   "name": "كتاب برمبال",
+   "kind": "كتاب",
+   "status": "واقف",
+   "last_record": "2026-12-15",
+   "source": "/memory/workstreams/active/barambal-book.md"
+  },
+  {
+   "id": "lawn-app",
+   "name": "لون",
+   "kind": "تطبيق",
+   "status": "واقف",
+   "last_record": "2026-12-14",
+   "source": "/memory/workstreams/active/lawn-app.md"
+  },
+  {
+   "id": "al-khizana-novel",
+   "name": "الخزانة",
+   "kind": "رواية",
+   "status": "واقف",
+   "last_record": "2026-12-12",
+   "source": "/memory/workstreams/active/al-khizana-novel.md"
+  },
+  {
+   "id": "dusk-seal-novel",
+   "name": "ختم الغسق",
+   "kind": "رواية",
+   "status": "واقف",
+   "last_record": "2026-12-12",
+   "source": "/memory/workstreams/active/dusk-seal-novel.md"
+  },
+  {
+   "id": "ash-of-the-fields",
+   "name": "رماد الحقول",
+   "kind": "لعبة",
+   "status": "واقف",
+   "last_record": "2026-12-10",
+   "source": "/memory/workstreams/active/ash-of-the-fields.md"
+  },
+  {
+   "id": "tartaria-content",
+   "name": "تارتاريا",
+   "kind": "محتوى",
+   "status": "واقف",
+   "last_record": "2026-12-10",
+   "source": "/memory/workstreams/active/tartaria-content.md"
+  },
+  {
+   "id": "music-studio",
+   "name": "استوديو الموسيقى",
+   "kind": "موسيقى",
+   "status": "واقف",
+   "last_record": "2026-12-08",
+   "source": "/memory/workstreams/active/music-studio.md"
+  },
+  {
+   "id": "sakura-sky",
+   "name": "سماء الساكورا",
+   "kind": "لعبة",
+   "status": "واقف",
+   "last_record": "2026-12-08",
+   "source": "/memory/workstreams/active/sakura-sky.md"
+  },
+  {
+   "id": "ww2-game",
+   "name": "لعبة الحرب العالمية",
+   "kind": "لعبة",
+   "status": "واقف",
+   "last_record": "2026-12-08",
+   "source": "/memory/workstreams/active/ww2-game.md"
+  },
+  {
+   "id": "shadow-game",
+   "name": "لعبة الظل",
+   "kind": "لعبة",
+   "status": "واقف",
+   "last_record": "2026-12-03",
+   "source": "/memory/workstreams/active/shadow-game.md"
+  }
+ ]
+}
