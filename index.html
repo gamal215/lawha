@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الشغل — جمال أيمن</title>
+<style>
+:root{--bg:#0A0B10;--panel:#0E1017;--card:#171A23;--card2:#1C202B;--line:#232838;--tx:#E9ECF3;--tx2:#8B93A7;--tx3:#5E657A;--todo:#8B93A7;--work:#F2843C;--review:#4FA8E8;--merged:#9B7BE0;--ok:#4ED08A;--gold:#F3C851}
+[data-theme=light]{--bg:#F2F4F9;--panel:#fff;--card:#fff;--card2:#F4F6FB;--line:#E3E7F0;--tx:#141824;--tx2:#5D6579;--tx3:#8A92A6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:13.5px;line-height:1.5;padding:14px;transition:background .2s}
+.page{max-width:1200px;margin:0 auto}
+.hd{padding:2px 4px 12px}
+.hd h1{font-size:21px;margin:0 0 4px}
+.hd p{margin:0;color:var(--tx2);font-size:12.5px}
+.zb{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;background-image:radial-gradient(700px 320px at 88% -12%,rgba(120,90,220,.18),transparent 62%)}
+.zb-top{display:flex;align-items:center;gap:10px;padding:10px 13px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.zb-ttl{font-weight:800;font-size:14px}
+.zb-search,.zb-demo{font-size:11px;color:var(--tx3);border:1px solid var(--line);border-radius:20px;padding:3px 9px}
+.zb-demo{border-style:dashed}
+.zb-meters{display:flex;align-items:center;gap:9px;margin-inline-start:auto}
+.zb-bars{display:flex;gap:2px;align-items:flex-end;height:13px}
+.zb-bars i{width:3px;border-radius:2px;background:var(--work);animation:eq 1.4s ease-in-out infinite}
+.zb-bars i:nth-child(1){height:7px}.zb-bars i:nth-child(2){height:12px;animation-delay:.15s}.zb-bars i:nth-child(3){height:9px;animation-delay:.3s}.zb-bars i:nth-child(4){height:13px;animation-delay:.45s}.zb-bars i:nth-child(5){height:6px;animation-delay:.6s}.zb-bars i:nth-child(6){height:10px;animation-delay:.75s}.zb-bars i:nth-child(7){height:8px;animation-delay:.9s}.zb-bars i:nth-child(8){height:11px;animation-delay:1.05s}
+@keyframes eq{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.zb-cnt{font-size:11.5px;color:var(--tx2);font-weight:600;white-space:nowrap}
+.zb-tog{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx2);cursor:pointer;font-size:14px;line-height:1}
+.zb-body{display:flex}
+.zb-board{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px;min-width:0}
+.zb-col{background:linear-gradient(180deg,var(--card2),transparent 72%);border:1px solid var(--line);border-radius:13px;padding:9px 9px 12px;min-height:180px}
+.zb-col h3{display:flex;align-items:center;gap:7px;margin:2px 3px 10px;font-size:12px;font-weight:700;color:var(--tx2)}
+.zb-col h3 i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.zb-col h3 em{font-style:normal;font-size:10.5px;color:var(--tx3);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 6px;margin-inline-start:auto}
+.zb-cards{display:flex;flex-direction:column;gap:9px;padding-top:7px}
+.zb-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;transition:transform .15s,box-shadow .15s}
+.zb-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.zb-key{font-size:10px;color:var(--tx3);font-weight:700;display:flex;align-items:center;gap:5px}
+.zb-key u{text-decoration:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--c);display:inline-block}
+.zb-tt{font-weight:700;font-size:13px;margin:3px 0 5px}
+.zb-sub{font-size:10.5px;color:var(--tx2)}
+.zb-sub.old{color:var(--tx3);opacity:.75}
+.zb-meta{margin-top:7px}
+.zb-lab{font-size:10px;font-weight:700;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--tx2);display:inline-flex;align-items:center;gap:4px}
+.zb-lab i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.zb-lab.game{color:#7FD3A2;background:#132219;border-color:#2C4A3A}
+.zb-lab.site{color:#7FB6F2;background:#111A26;border-color:#2A3D57}
+.zb-lab.vid{color:#E3A0D6;background:#211322;border-color:#4A2C45}
+.zb-lab.tool{color:#E8C97A;background:#221D12;border-color:#4A3E24}
+[data-theme=light] .zb-lab.game{background:#EAF7EF}[data-theme=light] .zb-lab.site{background:#EBF3FD}[data-theme=light] .zb-lab.vid{background:#FBEDF7}[data-theme=light] .zb-lab.tool{background:#FBF5E6}
+.zb-who{position:absolute;top:-12px;inset-inline-end:9px;width:34px;height:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.zb-who svg{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.zb-empty{color:var(--tx3);font-size:11.5px;text-align:center;padding:18px 0}
+.zb-side{width:212px;flex:0 0 212px;border-inline-start:1px solid var(--line);background:var(--panel);padding:12px 10px}
+.zb-cap{font-size:10.5px;letter-spacing:.1em;color:var(--tx3);font-weight:700;padding:0 6px 8px;display:flex;justify-content:space-between}
+.zb-ag{display:flex;align-items:center;gap:8px;padding:6px;border-radius:9px}
+.zb-who2{min-width:0;flex:1}
+.zb-nm{display:flex;align-items:center;gap:4px;font-weight:700;font-size:12px}
+.zb-nm span{font-weight:600;font-size:9.5px;color:var(--tx3);background:var(--card);border:1px solid var(--line);padding:0 4px;border-radius:4px}
+.zb-st{font-size:10.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zb-dot{width:5px;height:5px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(78,208,138,.15)}
+.zb-src{font-size:10px;color:var(--tx3);padding:10px 6px 0;line-height:1.6}
+.zb-foot{padding:9px 13px;color:var(--tx3);font-size:10.5px;border-top:1px solid var(--line);background:var(--panel)}
+@media(max-width:900px){.zb-side{display:none}.zb-board{grid-template-columns:repeat(2,minmax(0,1fr))}.zb-demo,.zb-search{display:none}}
+@media(max-width:520px){.zb-board{grid-template-columns:1fr 1fr;gap:8px;padding:9px}.zb-tt{font-size:12px}}
+</style></head>
+<body><div class="page">
+<div class="hd"><h1>لوحة الشغل</h1><p>كل مشاريعك على بورد واحد، بحالتها المسجّلة · اضغط ☾ فوق لتغيير النور</p></div>
+<div class="zb">
+ <div class="zb-top"><div class="zb-ttl">اللوحة</div><div class="zb-search" id="cnt"></div><div class="zb-demo">بيانات من سجل الشغل</div>
+  <div class="zb-meters"><div class="zb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="zb-cnt" id="work"></div><button class="zb-tog" id="tog" aria-label="الوضع">☾</button></div></div>
+ <div class="zb-body"><div class="zb-board" id="board"></div><aside class="zb-side" id="side"></aside></div>
+ <div class="zb-foot" id="foot"></div>
+</div></div>
+<script>var DATA={"generated_at": "2026-12-29T21:40:00+02:00", "generated_from": "ذاكرة المشاريع (workstreams) + سجل الأيام حتى ٢٦ ديسمبر + شغل اليوم", "note": "آخر سطر مسجّل لكل مشروع، مش بالضرورة آخر شغل فعلي. أي مشروع مالوش سطر جديد بيظهر «واقف» لحد ما يتحدّث.", "agents": [{"name": "Instinct", "role": "Main", "project": "كل المشاريع", "state": "بيدير الشغل"}, {"name": "مهمة لوحة الشغل", "role": "Task", "project": "لوحة الشغل", "state": "شغالة دلوقتي"}, {"name": "مهمة ملعب الحتة", "role": "Task", "project": "ملعب الحتة", "state": "خلصت — مستنية قراره"}], "projects": [{"id": "malab-elhetta", "name": "ملعب الحتة", "kind": "لعبة", "status": "شغال", "last_record": "2026-12-29", "source": "شغل اليوم — مهمة ملعب الحتة (نسخة الشارع اتنشرت)"}, {"id": "lohat-elshoghl", "name": "لوحة الشغل", "kind": "موقع", "status": "شغال", "last_record": "2026-12-29", "source": "شغل اليوم — البورد ده"}, {"id": "style-library", "name": "مكتبة الستايلات", "kind": "محتوى", "status": "شغال", "last_record": "2026-12-29", "source": "شغل اليوم — كارت mission-control"}, {"id": "content-publishing", "name": "النشر الخارجي", "kind": "محتوى", "status": "شغال", "last_record": "2026-12-26", "source": "/memory/workstreams/active/content-publishing.md"}, {"id": "tool-registry", "name": "تسجيل الأدوات", "kind": "أداة", "status": "شغال", "last_record": "2026-12-26", "source": "/memory/workstreams/active/tool-registry.md"}, {"id": "hikayat", "name": "حكايات", "kind": "موقع", "status": "شغال", "last_record": "2026-12-25", "source": "/memory/workstreams/active/hikayat.md"}, {"id": "muse-ai-access", "name": "Muse / Kit", "kind": "أداة", "status": "شغال", "last_record": "2026-12-25", "source": "/memory/workstreams/active/muse-ai-access.md"}, {"id": "phone-control-app", "name": "تطبيق التحكم في التليفون", "kind": "تطبيق", "status": "شغال", "last_record": "2026-12-25", "source": "/memory/workstreams/active/phone-control-app.md"}, {"id": "sanad", "name": "سند", "kind": "موقع", "status": "شغال", "last_record": "2026-12-25", "source": "/memory/workstreams/active/sanad.md"}, {"id": "browser-games", "name": "ألعاب المتصفح", "kind": "لعبة", "status": "شغال", "last_record": "2026-12-24", "source": "/memory/workstreams/active/browser-games.md"}, {"id": "gamal-tools", "name": "أدوات جمال", "kind": "أداة", "status": "شغال", "last_record": "2026-12-24", "source": "/memory/workstreams/active/gamal-tools.md"}, {"id": "side-income", "name": "دخل جانبي", "kind": "دراسة", "status": "شغال", "last_record": "2026-12-24", "source": "/memory/workstreams/active/side-income.md"}, {"id": "mihbara-magazine", "name": "مِحبرة", "kind": "محتوى", "status": "مراجعة", "last_record": "2026-12-26", "source": "/memory/workstreams/active/mihbara-magazine.md"}, {"id": "noor-platform", "name": "منصة نور", "kind": "موقع", "status": "مراجعة", "last_record": "2026-12-24", "source": "/memory/workstreams/active/noor-platform.md"}, {"id": "research-and-recognition", "name": "الأبحاث والجوائز", "kind": "دراسة", "status": "مراجعة", "last_record": "2026-12-24", "source": "/memory/workstreams/active/research-and-recognition.md"}, {"id": "video-series", "name": "سلسلة الفيديوهات", "kind": "فيديو", "status": "مراجعة", "last_record": "2026-12-20", "source": "/memory/workstreams/active/video-series.md"}, {"id": "layana", "name": "LAYANA", "kind": "موسيقى", "status": "مراجعة", "last_record": "2026-12-18", "source": "/memory/workstreams/active/layana.md"}, {"id": "github-tools", "name": "أدوات عربية على GitHub", "kind": "أداة", "status": "مراجعة", "last_record": "2026-12-14", "source": "/memory/workstreams/active/github-tools.md"}, {"id": "sada-player", "name": "صدى", "kind": "تطبيق", "status": "مراجعة", "last_record": "2026-12-13", "source": "/memory/workstreams/active/sada-player.md"}, {"id": "awraq-store", "name": "الأوراق", "kind": "موقع", "status": "مراجعة", "last_record": "2026-12-09", "source": "/memory/workstreams/active/awraq-store.md"}, {"id": "noor-packs", "name": "مذكرات نور", "kind": "محتوى", "status": "واقف", "last_record": "2026-12-23", "source": "/memory/workstreams/active/noor-packs.md"}, {"id": "becky-companion-app", "name": "بيكي", "kind": "تطبيق", "status": "واقف", "last_record": "2026-12-21", "source": "/memory/workstreams/active/becky-companion-app.md"}, {"id": "mu3rib-app", "name": "مُعْرِب", "kind": "تطبيق", "status": "واقف", "last_record": "2026-12-21", "source": "/memory/workstreams/active/mu3rib-app.md"}, {"id": "dukkan-game-store", "name": "دُكّان", "kind": "موقع", "status": "واقف", "last_record": "2026-12-20", "source": "/memory/workstreams/active/dukkan-game-store.md"}, {"id": "kod-wa-aman", "name": "كود وأمان", "kind": "موقع", "status": "واقف", "last_record": "2026-12-20", "source": "/memory/workstreams/active/kod-wa-aman.md"}, {"id": "bayan-cartoon", "name": "بيان", "kind": "فيديو", "status": "واقف", "last_record": "2026-12-19", "source": "/memory/workstreams/active/bayan-cartoon.md"}, {"id": "24-khana-novel", "name": "٢٤ خانة", "kind": "رواية", "status": "واقف", "last_record": "2026-12-18", "source": "/memory/workstreams/active/24-khana-novel.md"}, {"id": "free-finds-page", "name": "صفحة الفرص المجانية", "kind": "موقع", "status": "واقف", "last_record": "2026-12-18", "source": "/memory/workstreams/active/free-finds-page.md"}, {"id": "kashf-al-izala-novel", "name": "كشف الإزالة", "kind": "رواية", "status": "واقف", "last_record": "2026-12-18", "source": "/memory/workstreams/active/kashf-al-izala-novel.md"}, {"id": "ilmara-game", "name": "إيلمارا", "kind": "لعبة", "status": "واقف", "last_record": "2026-12-17", "source": "/memory/workstreams/active/ilmara-game.md"}, {"id": "science-3d", "name": "علوم 3D", "kind": "موقع", "status": "واقف", "last_record": "2026-12-17", "source": "/memory/workstreams/active/science-3d.md"}, {"id": "livebook", "name": "لايف بوك", "kind": "موقع", "status": "واقف", "last_record": "2026-12-16", "source": "/memory/workstreams/active/livebook.md"}, {"id": "muwathaq", "name": "موثّق", "kind": "موقع", "status": "واقف", "last_record": "2026-12-16", "source": "/memory/workstreams/active/muwathaq.md"}, {"id": "barambal-book", "name": "كتاب برمبال", "kind": "كتاب", "status": "واقف", "last_record": "2026-12-15", "source": "/memory/workstreams/active/barambal-book.md"}, {"id": "lawn-app", "name": "لون", "kind": "تطبيق", "status": "واقف", "last_record": "2026-12-14", "source": "/memory/workstreams/active/lawn-app.md"}, {"id": "al-khizana-novel", "name": "الخزانة", "kind": "رواية", "status": "واقف", "last_record": "2026-12-12", "source": "/memory/workstreams/active/al-khizana-novel.md"}, {"id": "dusk-seal-novel", "name": "ختم الغسق", "kind": "رواية", "status": "واقف", "last_record": "2026-12-12", "source": "/memory/workstreams/active/dusk-seal-novel.md"}, {"id": "ash-of-the-fields", "name": "رماد الحقول", "kind": "لعبة", "status": "واقف", "last_record": "2026-12-10", "source": "/memory/workstreams/active/ash-of-the-fields.md"}, {"id": "tartaria-content", "name": "تارتاريا", "kind": "محتوى", "status": "واقف", "last_record": "2026-12-10", "source": "/memory/workstreams/active/tartaria-content.md"}, {"id": "music-studio", "name": "استوديو الموسيقى", "kind": "موسيقى", "status": "واقف", "last_record": "2026-12-08", "source": "/memory/workstreams/active/music-studio.md"}, {"id": "sakura-sky", "name": "سماء الساكورا", "kind": "لعبة", "status": "واقف", "last_record": "2026-12-08", "source": "/memory/workstreams/active/sakura-sky.md"}, {"id": "ww2-game", "name": "لعبة الحرب العالمية", "kind": "لعبة", "status": "واقف", "last_record": "2026-12-08", "source": "/memory/workstreams/active/ww2-game.md"}, {"id": "shadow-game", "name": "لعبة الظل", "kind": "لعبة", "status": "واقف", "last_record": "2026-12-03", "source": "/memory/workstreams/active/shadow-game.md"}]};
+
+var PAL={green:['#8FD47C','#4E9A48'],purple:['#A88BE8','#5F44A8'],brown:['#C08A5C','#7E5230'],pink:['#F4799F','#B93A6E'],yellow:['#F5D75E','#C9A62B'],cream:['#F3ECDB','#C9BFA8'],blue:['#6FB4F0','#3A76B8'],orange:['#F79A5E','#C25E2A'],red:['#EE6C7C','#A93247']};
+var LOOK={'لعبة':['blue','cap','game'],'موقع':['purple','laptop','site'],'رواية':['pink','party','vid'],'كتاب':['pink','party','vid'],'فيديو':['red','party','vid'],'أداة':['yellow','shades','tool'],'تطبيق':['green','lens','tool'],'موسيقى':['cream','crown','site'],'محتوى':['brown','shades','tool'],'دراسة':['orange','lens','tool']};
+var COLS=[['شغال','var(--work)'],['مراجعة','var(--review)'],['واقف','var(--todo)'],['خلص','var(--merged)']];
+var MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var uid=0;
+function prop(k){if(k==='crown')return '<path d="M22 12l4-7 6 5 6-5 4 7z" fill="#F3C851" stroke="#B8901F"/><circle cx="32" cy="4" r="2" fill="#F3C851"/>';
+if(k==='shades')return '<rect x="19" y="24" width="11" height="7" rx="3" fill="#1A1A22"/><rect x="34" y="24" width="11" height="7" rx="3" fill="#1A1A22"/><rect x="30" y="26" width="4" height="2" fill="#1A1A22"/>';
+if(k==='laptop')return '<rect x="18" y="40" width="28" height="15" rx="2.5" fill="#3B4152" stroke="#252A38" stroke-width="1.5"/><rect x="21" y="43" width="22" height="9" rx="1" fill="#7FD3FF" opacity=".55"/>';
+if(k==='lens')return '<circle cx="46" cy="40" r="8" fill="none" stroke="#E9ECF3" stroke-width="3"/><rect x="38" y="46" width="9" height="3.4" rx="1.6" fill="#E9ECF3" transform="rotate(40 38 46)"/>';
+if(k==='cap')return '<path d="M17 22c0-8 7-12 15-12s15 4 15 12z" fill="#F2843C" stroke="#B65E20"/><rect x="14" y="21" width="36" height="4" rx="2" fill="#F9A461"/>';
+if(k==='party')return '<path d="M32 2l9 16H23z" fill="#4FA8E8"/><circle cx="32" cy="2" r="2.4" fill="#F3C851"/>';return ''}
+function mascot(c,p,s){s=s||34;var id='m'+(++uid);var L=PAL[c]||PAL.green;
+return '<svg viewBox="0 0 64 64" width="'+s+'" height="'+s+'"><defs><radialGradient id="'+id+'" cx="34%" cy="24%" r="78%"><stop offset="0%" stop-color="'+L[0]+'"/><stop offset="72%" stop-color="'+L[0]+'"/><stop offset="100%" stop-color="'+L[1]+'"/></radialGradient></defs><ellipse cx="32" cy="57" rx="17" ry="3" fill="#000" opacity=".28"/><path d="M32 7c13.5 0 21 9 21 22.5C53 42 44 50 32 50S11 42 11 29.5C11 16 18.5 7 32 7z" fill="url(#'+id+')"/><path d="M20 44c2 4 6 6 12 6s10-2 12-6c-3 2-7 3-12 3s-9-1-12-3z" fill="'+L[1]+'" opacity=".35"/><ellipse cx="23" cy="17" rx="7.5" ry="5" fill="#fff" opacity=".22"/>'+(p==='shades'?'':'<ellipse cx="26" cy="30" rx="2.6" ry="3.4" fill="#1A1A22"/><ellipse cx="38" cy="30" rx="2.6" ry="3.4" fill="#1A1A22"/><circle cx="26.9" cy="28.8" r=".9" fill="#fff" opacity=".85"/><circle cx="38.9" cy="28.8" r=".9" fill="#fff" opacity=".85"/>')+'<path d="M28.5 36.5c1.6 1.7 5.4 1.7 7 0" stroke="#1A1A22" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+prop(p)+'</svg>'}
+function arDate(iso){if(!iso)return 'مفيش سجل';var p=iso.split('-');return (+p[2])+' '+MO[(+p[1])-1]+' '+p[0]}
+function ago(iso){if(!iso)return 999;return Math.round((Date.now()-Date.parse(iso+'T00:00:00+02:00'))/86400000)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function render(D){
+ var P=D.projects;
+ document.getElementById('cnt').textContent=P.length+' مشروع';
+ document.getElementById('work').textContent=P.filter(function(p){return p.status==='شغال'}).length+' من '+P.length+' شغالين';
+ document.getElementById('board').innerHTML=COLS.map(function(c){
+  var list=P.filter(function(p){return p.status===c[0]});
+  return '<section class="zb-col" style="--c:'+c[1]+'"><h3><i></i>'+c[0]+'<em>'+list.length+'</em></h3><div class="zb-cards">'+
+   (list.length?list.map(function(p){var lk=LOOK[p.kind]||LOOK['موقع'];var old=ago(p.last_record);
+    return '<div class="zb-card" title="'+esc(p.source)+'"><div class="zb-who">'+mascot(lk[0],lk[1])+'</div><div class="zb-key"><u></u>'+esc(p.kind)+'</div><div class="zb-tt">'+esc(p.name)+'</div><div class="zb-sub'+(old>6?' old':'')+'">'+(old>6?'آخر سجل: ':'')+arDate(p.last_record)+'</div><div class="zb-meta"><span class="zb-lab '+lk[2]+'"><i></i>'+esc(p.status)+'</span></div></div>'}).join(''):'<div class="zb-empty">مفيش حاجة هنا</div>')+
+   '</div></section>'}).join('');
+ document.getElementById('side').innerHTML='<div class="zb-cap">الوكلاء <b>+</b></div>'+D.agents.map(function(a){
+  return '<div class="zb-ag"><div class="zb-av">'+mascot(a.role==='Main'?'green':'blue',a.role==='Main'?'crown':'laptop',28)+'</div><div class="zb-who2"><div class="zb-nm">'+esc(a.name)+'<span>'+esc(a.role)+'</span></div><div class="zb-st">'+esc(a.project)+' · '+esc(a.state)+'</div></div><div class="zb-dot"></div></div>'}).join('')+'<div class="zb-src">'+esc(D.generated_from)+'</div>';
+ document.getElementById('foot').textContent='البيانات: آخر تحديث '+D.generated_at.slice(0,16).replace('T',' ')+' · كل كارت بيوريك آخر سطر مسجّل في سجل المشروع، ومش معناها إن المشروع واقف فعلاً · © جمال أيمن';
+}
+render(DATA);
+document.getElementById('tog').addEventListener('click',function(){
+ var z=document.querySelector('.zb');var light=document.documentElement.getAttribute('data-theme')==='light';
+ document.documentElement.setAttribute('data-theme',light?'dark':'light');
+ this.textContent=light?'☾':'☀';
+});
+fetch('status.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){render(d)}).catch(function(){});
+
+</script></body></html>
